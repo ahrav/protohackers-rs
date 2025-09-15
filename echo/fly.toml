@@ -1,0 +1,36 @@
+# fly.toml app configuration file generated for protohackers-echo-ahrav on 2025-09-14T20:14:52-07:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'protohackers-echo-ahrav'
+primary_region = 'sea'
+
+[build]
+
+[http_service]
+  internal_port = 5050
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[services]]
+  protocol = 'tcp'
+  internal_port = 5050
+
+  [[services.ports]]
+    port = 5050
+
+[[services]]
+  protocol = 'udp'
+  internal_port = 5050
+
+  [[services.ports]]
+    port = 5050
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
